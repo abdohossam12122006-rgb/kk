@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="View and manage the recipes you have saved as favorites.">
+  <title>My Favorites | Recipe Finder</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/recipes.css">
+  <link rel="stylesheet" href="css/favorites.css">
+</head>
+<body>
+
+  <!-- Keyboard shortcut: the first Tab stop jumps past the header to the main content. -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Header: logo and the navigation for this role (guest, user or admin). -->
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html">🍲 Recipe Finder</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="recipes.html">Browse Recipes</a>
+        <a href="favorites.html" aria-current="page">My Favorites</a>
+        <a href="index.html">Logout</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+    <h1>My Favorites</h1>
+    <p class="muted">3 saved recipes</p>
+
+    <!-- Each card has a hidden checkbox that switches it to the removed state. -->
+    <section class="grid favorites-grid" aria-label="Favorite recipes">
+
+      <article class="card recipe-card">
+        <input type="checkbox" id="remove-1" class="remove-toggle">
+        <!-- Normal card: recipe details and the Remove action. -->
+        <div class="card-body">
+          <span class="badge">Dessert</span>
+          <h3>Chocolate Brownies</h3>
+          <p>Rich, fudgy and ready in 40 minutes.</p>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="recipe-details.html#r-003">View Recipe</a>
+            <label for="remove-1" class="btn btn-danger">Remove</label>
+          </div>
+        </div>
+        <!-- Removed state: shown after Remove, with an Undo button. -->
+        <div class="removed-msg">
+          <p>Removed from favorites.</p>
+          <label for="remove-1" class="btn btn-outline">Undo</label>
+        </div>
+      </article>
+
+      <article class="card recipe-card">
+        <input type="checkbox" id="remove-2" class="remove-toggle">
+        <div class="card-body">
+          <span class="badge">Main Course</span>
+          <h3>Spaghetti Carbonara</h3>
+          <p>Creamy Roman pasta with crispy bacon.</p>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="recipe-details.html#r-001">View Recipe</a>
+            <label for="remove-2" class="btn btn-danger">Remove</label>
+          </div>
+        </div>
+        <div class="removed-msg">
+          <p>Removed from favorites.</p>
+          <label for="remove-2" class="btn btn-outline">Undo</label>
+        </div>
+      </article>
+
+      <article class="card recipe-card">
+        <input type="checkbox" id="remove-3" class="remove-toggle">
+        <div class="card-body">
+          <span class="badge">Main Course</span>
+          <h3>Chicken Alfredo</h3>
+          <p>Tender chicken in a parmesan cream sauce over fettuccine.</p>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="recipe-details.html#r-004">View Recipe</a>
+            <label for="remove-3" class="btn btn-danger">Remove</label>
+          </div>
+        </div>
+        <div class="removed-msg">
+          <p>Removed from favorites.</p>
+          <label for="remove-3" class="btn btn-outline">Undo</label>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Demo link to the empty favorites state page. -->
+    <div class="demo-bar">
+      <span>Demo state:</span>
+      <a href="favorites-empty.html">Empty favorites</a>
+    </div>
+  </main>
+
+  <!-- Footer: project info and demo links for switching between role states. -->
+  <footer class="site-footer">
+    <div class="container"><p>Recipe Finder · IS231 Project</p></div>
+    <!-- Demo only: switch between the guest, user and admin navigation states. -->
+    <div class="demo-bar">
+      <span>Demo: view as</span>
+      <a href="index.html">Guest</a>
+      <a href="recipes.html">User</a>
+      <a href="admin-dashboard.html">Admin</a>
+    </div>
+  </footer>
+
+</body>
+</html>

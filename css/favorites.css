@@ -1,0 +1,42 @@
+/* Favorites page: spacing and the remove/undo state. */
+.favorites-grid { margin-top: 1.5rem; }
+
+.favorites-empty { margin-top: 1.5rem; }
+
+/* Card body grows so the Remove buttons line up across cards. */
+.favorites-grid .card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+}
+
+.favorites-grid .badge { align-self: flex-start; }
+
+/* Hidden checkbox that drives the remove state, like the favorite toggle. */
+.remove-toggle {
+  position: absolute;
+  left: -9999px;
+}
+
+/* Removed state: hidden until its checkbox is checked. */
+.removed-msg {
+  display: none;
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+
+.removed-msg p {
+  margin-bottom: 0.75rem;
+  color: var(--muted);
+}
+
+/* Checking the box hides the normal card and shows the removed message. */
+.remove-toggle:checked ~ .card-body { display: none; }
+.remove-toggle:checked ~ .removed-msg { display: block; }
+
+/* Focus ring on the Remove button while the hidden checkbox has focus. */
+.remove-toggle:focus-visible ~ .card-body .btn-danger {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}

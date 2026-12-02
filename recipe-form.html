@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Add a new recipe to the Recipe Finder collection.">
+  <title>Add Recipe | Recipe Finder</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/recipe-form.css">
+</head>
+<body>
+
+  <!-- Keyboard shortcut: the first Tab stop jumps past the header to the main content. -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Header: logo and the navigation for this role (guest, user or admin). -->
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="admin-dashboard.html">🍲 Recipe Finder</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="admin-dashboard.html">Manage Recipes</a>
+        <a href="recipe-form.html" aria-current="page">Add Recipe</a>
+        <a href="index.html">Logout</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+    <h1>Add Recipe</h1>
+    <!-- Success message, hidden until the form targets #saved. -->
+    <div id="saved" class="alert alert-success alert-target" role="status" aria-live="polite">
+      Recipe saved successfully (demo).
+    </div>
+
+    <!-- Demo only: the browser checks the fields, but nothing is saved. -->
+    <form class="card" action="#saved" method="get" aria-label="Add recipe">
+      <div class="form-group">
+        <label for="recipe-name">Recipe name <span class="req" aria-hidden="true">*</span></label>
+        <input type="text" id="recipe-name" name="recipe-name" required placeholder="e.g. Chicken Alfredo">
+      </div>
+
+      <div class="form-group">
+        <label for="course">Course <span class="req" aria-hidden="true">*</span></label>
+        <select id="course" name="course" required>
+          <option value="">Select a course</option>
+          <option value="appetizer">Appetizer</option>
+          <option value="main-course">Main Course</option>
+          <option value="dessert">Dessert</option>
+        </select>
+      </div>
+
+      <!-- Repeated name/quantity rows, as required by the brief. -->
+      <fieldset>
+        <legend>Ingredients <span class="req" aria-hidden="true">*</span> (first row required)</legend>
+        <div class="ingredient-row">
+          <div class="form-group">
+            <label for="ing-name-1">Ingredient name</label>
+            <input type="text" id="ing-name-1" name="ing-name-1" required placeholder="e.g. Flour">
+          </div>
+          <div class="form-group">
+            <label for="ing-qty-1">Quantity</label>
+            <input type="text" id="ing-qty-1" name="ing-qty-1" required placeholder="e.g. 2 cups">
+          </div>
+        </div>
+        <div class="ingredient-row">
+          <div class="form-group">
+            <label for="ing-name-2">Ingredient name</label>
+            <input type="text" id="ing-name-2" name="ing-name-2" placeholder="e.g. Flour">
+          </div>
+          <div class="form-group">
+            <label for="ing-qty-2">Quantity</label>
+            <input type="text" id="ing-qty-2" name="ing-qty-2" placeholder="e.g. 2 cups">
+          </div>
+        </div>
+        <div class="ingredient-row">
+          <div class="form-group">
+            <label for="ing-name-3">Ingredient name</label>
+            <input type="text" id="ing-name-3" name="ing-name-3" placeholder="e.g. Flour">
+          </div>
+          <div class="form-group">
+            <label for="ing-qty-3">Quantity</label>
+            <input type="text" id="ing-qty-3" name="ing-qty-3" placeholder="e.g. 2 cups">
+          </div>
+        </div>
+        <!-- Optional extra rows, hidden until the user opens this section. -->
+        <details>
+          <summary>+ Add more ingredients</summary>
+          <div class="ingredient-row">
+            <div class="form-group">
+              <label for="ing-name-4">Ingredient name</label>
+              <input type="text" id="ing-name-4" name="ing-name-4" placeholder="e.g. Flour">
+            </div>
+            <div class="form-group">
+              <label for="ing-qty-4">Quantity</label>
+              <input type="text" id="ing-qty-4" name="ing-qty-4" placeholder="e.g. 2 cups">
+            </div>
+          </div>
+          <div class="ingredient-row">
+            <div class="form-group">
+              <label for="ing-name-5">Ingredient name</label>
+              <input type="text" id="ing-name-5" name="ing-name-5" placeholder="e.g. Flour">
+            </div>
+            <div class="form-group">
+              <label for="ing-qty-5">Quantity</label>
+              <input type="text" id="ing-qty-5" name="ing-qty-5" placeholder="e.g. 2 cups">
+            </div>
+          </div>
+        </details>
+      </fieldset>
+
+      <!-- Instructions are written one step per line. -->
+      <div class="form-group">
+        <label for="instructions">Description / instructions <span class="req" aria-hidden="true">*</span></label>
+        <textarea id="instructions" name="instructions" rows="6" required placeholder="Describe the steps, one per line"></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Save Recipe</button>
+        <a class="btn btn-outline" href="admin-dashboard.html">Cancel</a>
+      </div>
+    </form>
+  </main>
+
+  <!-- Footer: project info and demo links for switching between role states. -->
+  <footer class="site-footer">
+    <div class="container"><p>Recipe Finder · IS231 Project</p></div>
+    <!-- Demo only: switch between the guest, user and admin navigation states. -->
+    <div class="demo-bar">
+      <span>Demo: view as</span>
+      <a href="index.html">Guest</a>
+      <a href="recipes.html">User</a>
+      <a href="admin-dashboard.html">Admin</a>
+    </div>
+  </footer>
+
+</body>
+</html>

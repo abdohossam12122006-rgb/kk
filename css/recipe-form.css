@@ -1,0 +1,51 @@
+/* Page-specific styles for recipe-form.html and recipe-form-edit.html. */
+
+form.card {                    /* keep admin forms narrower than the page */
+  max-width: 720px;
+  margin: 1rem auto;
+}
+
+/* Center the form page headings. */
+h1 { text-align: center; }
+
+main > .muted { text-align: center; }
+
+main > .alert {                /* same width as the form so messages line up */
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+fieldset {                     /* box around the repeated ingredient rows */
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin: 0 0 1rem;
+}
+
+legend {
+  padding: 0 0.5rem;
+  color: #8e4400;
+  font-weight: 700;
+}
+
+.ingredient-row {              /* two equal columns: name and quantity */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+summary {                      /* "+ Add more ingredients" toggle */
+  cursor: pointer;
+  color: var(--primary-dark);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.form-actions { display: flex; gap: 0.75rem; }
+
+/* Small screens: stack the ingredient fields and share the button width. */
+@media (max-width: 600px) {
+  .ingredient-row { grid-template-columns: 1fr; gap: 0; }
+  .form-actions .btn { flex: 1; }
+}

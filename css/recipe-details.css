@@ -1,0 +1,60 @@
+/* Recipe details: header, ingredient list, steps, and anchors. */
+.back-link {                   /* "Back to recipes" link above the title */
+  display: inline-block;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.recipe-detail {
+  scroll-margin-top: 1rem;     /* leave room above an anchored recipe */
+}
+
+.recipe-detail + .recipe-detail {
+  margin-top: 2rem;
+}
+
+/* Highlight the recipe that was opened from a card (#r-001 ... #r-006). */
+.recipe-detail:target {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(211, 84, 0, 0.2);
+}
+
+/* Title block on the left, favorite button on the right. */
+.recipe-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.ingredient-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 2rem;
+}
+
+.ingredient-list li {          /* ingredient name on the left, quantity on the right */
+  display: flex;
+  justify-content: space-between;
+  padding: 0.6rem 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.ingredient-list li span:last-child {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.steps-list {
+  padding-left: 1.25rem;
+  margin-top: 1rem;
+}
+
+.steps-list li {               /* extra spacing keeps the method easy to read */
+  margin-bottom: 0.8rem;
+  line-height: 1.7;
+}

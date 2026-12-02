@@ -1,0 +1,25 @@
+/* Page-specific styles for admin-dashboard.html and admin-empty.html. */
+
+/* Page title on the left, "Add New Recipe" button on the right. */
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.page-head p { margin-bottom: 0; }
+
+.actions {                     /* Edit and Delete buttons in one table cell */
+  display: flex;
+  gap: 0.5rem;
+}
+
+.modal-box .btn { margin-top: 1rem; }
+
+/* Small screens: the "Add New Recipe" button takes the full width. */
+@media (max-width: 600px) {
+  .page-head .btn { width: 100%; }
+}

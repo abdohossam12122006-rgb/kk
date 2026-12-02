@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search recipes by name, ingredient or course and save your favorites.">
+  <title>Browse Recipes | Recipe Finder</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/favorite.css">
+  <link rel="stylesheet" href="css/recipes.css">
+</head>
+<body>
+
+  <!-- Keyboard shortcut: the first Tab stop jumps past the header to the main content. -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Header: logo and the navigation for this role (guest, user or admin). -->
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html">🍲 Recipe Finder</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="recipes.html" aria-current="page">Browse Recipes</a>
+        <a href="favorites.html">My Favorites</a>
+        <a href="index.html">Logout</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+    <h1>Browse Recipes</h1>
+    <p class="muted page-intro">Search by recipe name, ingredient or course.</p>
+
+    <!-- Search filters from the brief: recipe name, ingredient and course. -->
+    <form id="search" class="card search-form" action="recipes.html" method="get" role="search" aria-label="Recipe search">
+      <div class="form-group">
+        <label for="name">Recipe name</label>
+        <input type="text" id="name" name="name" placeholder="e.g. Carbonara">
+      </div>
+      <div class="form-group">
+        <label for="ingredient">Ingredient</label>
+        <input type="text" id="ingredient" name="ingredient" placeholder="e.g. eggs">
+      </div>
+      <div class="form-group">
+        <label for="course">Course</label>
+        <select id="course" name="course">
+          <option value="">All courses</option>
+          <option value="appetizer">Appetizer</option>
+          <option value="main-course">Main Course</option>
+          <option value="dessert">Dessert</option>
+        </select>
+      </div>
+      <div class="search-actions">
+        <button type="submit" class="btn btn-primary">Search</button>
+        <button type="reset" class="btn btn-outline">Clear</button>
+      </div>
+    </form>
+
+    <!-- Result count, announced to screen readers when it changes. -->
+    <p class="results-status" role="status" aria-live="polite">Showing 6 recipes</p>
+
+    <!-- Six sample recipes; each card links to its own details anchor. -->
+    <section class="grid" aria-label="Recipe results">
+
+      <article class="card recipe-card">
+        <span class="badge">Main Course</span>
+        <h3>Spaghetti Carbonara</h3>
+        <p>Creamy Roman pasta with crispy bacon.</p>
+        <p class="card-ingredients muted">Spaghetti, eggs, bacon, parmesan, black pepper</p>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="recipe-details.html#r-001">View Recipe</a>
+          <!-- Hidden checkbox + label: checking it shows the saved state without JavaScript. -->
+          <input type="checkbox" id="fav-1" class="fav-toggle">
+          <label for="fav-1" class="btn btn-outline fav-label">
+            <span class="fav-off">♡ Add to Favorites</span>
+            <span class="fav-on">♥ In Favorites</span>
+          </label>
+        </div>
+      </article>
+
+      <article class="card recipe-card">
+        <span class="badge">Appetizer</span>
+        <h3>Stuffed Mushrooms</h3>
+        <p>Baked mushroom caps filled with garlic and cream cheese.</p>
+        <p class="card-ingredients muted">Mushrooms, cream cheese, garlic, breadcrumbs</p>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="recipe-details.html#r-002">View Recipe</a>
+          <!-- This checked card shows the "already saved" state. -->
+          <input type="checkbox" id="fav-2" class="fav-toggle" checked>
+          <label for="fav-2" class="btn btn-outline fav-label">
+            <span class="fav-off">♡ Add to Favorites</span>
+            <span class="fav-on">♥ In Favorites</span>
+          </label>
+        </div>
+      </article>
+
+      <article class="card recipe-card">
+        <span class="badge">Dessert</span>
+        <h3>Chocolate Brownies</h3>
+        <p>Rich, fudgy and ready in 40 minutes.</p>
+        <p class="card-ingredients muted">Dark chocolate, butter, eggs, sugar, flour</p>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="recipe-details.html#r-003">View Recipe</a>
+          <input type="checkbox" id="fav-3" class="fav-toggle">
+          <label for="fav-3" class="btn btn-outline fav-label">
+            <span class="fav-off">♡ Add to Favorites</span>
+            <span class="fav-on">♥ In Favorites</span>
+          </label>
+        </div>
+      </article>
+
+      <article class="card recipe-card">
+        <span class="badge">Main Course</span>
+        <h3>Chicken Alfredo</h3>
+        <p>Tender chicken in a parmesan cream sauce over fettuccine.</p>
+        <p class="card-ingredients muted">Chicken, fettuccine, cream, parmesan</p>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="recipe-details.html#r-004">View Recipe</a>
+          <input type="checkbox" id="fav-4" class="fav-toggle">
+          <label for="fav-4" class="btn btn-outline fav-label">
+            <span class="fav-off">♡ Add to Favorites</span>
+            <span class="fav-on">♥ In Favorites</span>
+          </label>
+        </div>
+      </article>
+
+      <article class="card recipe-card">
+        <span class="badge">Appetizer</span>
+        <h3>Caprese Skewers</h3>
+        <p>Cherry tomato, mozzarella and basil on a stick.</p>
+        <p class="card-ingredients muted">Tomatoes, mozzarella, basil, olive oil</p>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="recipe-details.html#r-005">View Recipe</a>
+          <input type="checkbox" id="fav-5" class="fav-toggle">
+          <label for="fav-5" class="btn btn-outline fav-label">
+            <span class="fav-off">♡ Add to Favorites</span>
+            <span class="fav-on">♥ In Favorites</span>
+          </label>
+        </div>
+      </article>
+
+      <article class="card recipe-card">
+        <span class="badge">Dessert</span>
+        <h3>Lemon Tart</h3>
+        <p>Buttery crust with a bright, tangy lemon filling.</p>
+        <p class="card-ingredients muted">Pastry, lemons, butter, sugar, eggs</p>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="recipe-details.html#r-006">View Recipe</a>
+          <input type="checkbox" id="fav-6" class="fav-toggle">
+          <label for="fav-6" class="btn btn-outline fav-label">
+            <span class="fav-off">♡ Add to Favorites</span>
+            <span class="fav-on">♥ In Favorites</span>
+          </label>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Demo link to the no-results state page. -->
+    <div class="demo-bar">
+      <span>Demo state:</span>
+      <a href="recipes-no-results.html">No results</a>
+    </div>
+  </main>
+
+  <!-- Footer: project info and demo links for switching between role states. -->
+  <footer class="site-footer">
+    <div class="container"><p>Recipe Finder · IS231 Project</p></div>
+    <!-- Demo only: switch between the guest, user and admin navigation states. -->
+    <div class="demo-bar">
+      <span>Demo: view as</span>
+      <a href="index.html">Guest</a>
+      <a href="recipes.html">User</a>
+      <a href="admin-dashboard.html">Admin</a>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,37 @@
+/* Favorite toggle used on recipe cards and recipe details.
+   The real checkbox is visually hidden and its <label> acts as the button.
+   Checking the box swaps the text and colour, so the state changes without JavaScript. */
+
+.fav-toggle {
+  position: absolute;      /* keep the checkbox out of the layout but still focusable */
+  left: -9999px;
+}
+
+.fav-label {
+  cursor: pointer;
+  user-select: none;       /* clicking the label should not select its text */
+}
+
+/* Default state: show "Add to Favorites". */
+.fav-label .fav-on { display: none; }
+.fav-label .fav-off { display: inline; }
+
+/* Checked state: filled button with "In Favorites". */
+.fav-toggle:checked + .fav-label {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+  color: #fff;
+}
+
+.fav-toggle:checked + .fav-label .fav-off { display: none; }
+.fav-toggle:checked + .fav-label .fav-on { display: inline; }
+
+/* Focus ring for keyboard users, because the checkbox itself is off-screen. */
+.fav-toggle:focus-visible + .fav-label {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+.fav-toggle:checked:focus-visible + .fav-label {
+  outline-color: #fff;
+}

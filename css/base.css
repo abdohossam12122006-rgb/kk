@@ -1,0 +1,433 @@
+/* Shared styles for every page: layout, navigation, buttons, cards, forms, and states. */
+
+/* ---------- colour palette and shared values ---------- */
+:root {
+  --primary: #d35400;        /* brand orange: borders and highlights */
+  --primary-dark: #b84a00;   /* buttons, links, footer: passes text contrast on white */
+  --accent: #f39c12;         /* thin line under the header */
+  --bg: #ffefdc;             /* page background */
+  --surface: #fffaf4;        /* cards and forms */
+  --text: #3b2a1d;           /* main text */
+  --muted: #7a5440;          /* secondary text */
+  --border: #e8c9ad;         /* soft borders on cards and tables */
+  --field-border: #a9805c;   /* darker border so form fields stay visible */
+  --danger: #b3261e;         /* delete buttons and required marks */
+  --success: #2b7a3d;        /* success messages */
+  --radius: 12px;            /* shared corner rounding */
+  --font: Arial, Helvetica, sans-serif;
+}
+
+/* ---------- reset and page frame ---------- */
+* { box-sizing: border-box; }  /* padding and borders stay inside element widths */
+
+/* Column layout that keeps the footer at the bottom of short pages. */
+body {
+  margin: 0;
+  font-family: var(--font);
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+body > main { flex: 1; }  /* main grows to fill the free space */
+
+img { max-width: 100%; height: auto; }  /* photos never overflow their container */
+
+h1, h2, h3 {
+  line-height: 1.25;
+  margin: 0 0 0.5rem;
+  color: var(--primary-dark);
+}
+
+.card h3 { color: var(--text); }
+
+p { margin: 0 0 1rem; }
+
+a { color: var(--primary-dark); }
+
+/* One visible focus ring for every interactive element, for keyboard users. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+/* Centered page width shared by the header, main content and footer. */
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.muted { color: var(--muted); }
+
+/* Available to screen readers but removed from the visual layout. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Off-screen until focused: the first Tab stop jumps past the header. */
+.skip-link {
+  position: absolute;
+  top: -4rem;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: #fff;
+  color: var(--text);
+  border: 2px solid var(--primary-dark);
+  border-radius: var(--radius);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ---------- header and navigation ---------- */
+.site-header {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  border-bottom: 4px solid var(--accent);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+  color: #fff;
+}
+
+/* Logo on the left, navigation on the right; wraps on narrow screens. */
+.site-header .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.logo {
+  color: #fff;
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.site-nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* Highlight the link of the page that is currently open. */
+.site-nav a[aria-current='page'] {
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.site-header a:focus-visible {
+  outline-color: #fff;
+}
+
+/* ---------- footer and demo bar ---------- */
+.site-footer {
+  margin-top: 3rem;
+  background: var(--primary-dark);
+  color: #fff;
+  text-align: center;
+  font-style: italic;
+}
+
+.site-footer .container {
+  padding-top: 0.5rem;
+  padding-bottom: 0.25rem;
+}
+
+.site-footer p { margin: 0.5rem 0; }
+
+/* Demo-only links used to switch the guest, user and admin states. */
+.demo-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem;
+  font-size: 0.9rem;
+  font-style: normal;
+}
+
+.demo-bar a {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.site-footer .demo-bar {
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.site-footer .demo-bar a { color: #fff; }
+
+.site-footer a:focus-visible { outline-color: #fff; }
+
+/* ---------- buttons ---------- */
+/* Base style shared by real <button> elements and link-styled buttons. */
+.btn {
+  display: inline-block;
+  padding: 0.55rem 1.1rem;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-primary { background: var(--primary-dark); color: #fff; }  /* main action */
+.btn-primary:hover { background: #8f3a00; }
+
+.btn-outline {
+  background: transparent;
+  color: var(--primary-dark);
+  border-color: var(--primary-dark);
+}                                                                /* secondary action */
+.btn-outline:hover { background: rgba(184, 74, 0, 0.1); }
+
+.btn-danger { background: var(--danger); color: #fff; }          /* destructive action */
+.btn-danger:hover { background: #8c1d18; }
+
+.btn-primary:focus-visible,
+.btn-danger:focus-visible {
+  outline-color: #fff;
+}
+
+/* ---------- cards, grid, badge ---------- */
+/* Responsive grid: as many 260px columns as the screen allows. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: 0 2px 8px rgba(120, 60, 10, 0.08);
+}
+
+.badge {                                   /* small course label on recipe cards */
+  display: inline-block;
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  background: #ffd9bd;
+  color: #7a3000;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ---------- forms ---------- */
+.form-group { margin-bottom: 1rem; }
+
+.form-group label {                        /* stack each label above its field */
+  display: block;
+  margin-bottom: 0.25rem;
+  color: #8e4400;
+  font-weight: 700;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--field-border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+}
+
+.form-group.checkbox-row {                 /* checkbox and label on one line */
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.form-group.checkbox-row input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--primary-dark);
+}
+
+.form-group.checkbox-row label {
+  margin: 0;
+  cursor: pointer;
+}
+
+.form-note { color: var(--muted); font-size: 0.95rem; }  /* helper text above forms */
+
+.form-actions {                            /* button row at the end of a form */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.req { color: var(--danger); }             /* red asterisk for required fields */
+
+/* ---------- states that need no JavaScript ---------- */
+.alert {
+  padding: 0.8rem 1rem;
+  margin-bottom: 1rem;
+  border-radius: var(--radius);
+}
+
+.alert-success { background: #dff1e3; color: #1f5c2d; }
+
+/* Hidden until the URL fragment points at it, e.g. #saved or #deleted. */
+.alert-target { display: none; }
+.alert-target:target { display: block; }
+
+/* Delete confirmation: hidden until #delete-confirm is in the URL. */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.5);
+}
+.modal:target { display: flex; }
+
+.modal-box {
+  max-width: 420px;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+/* Dashed box for empty lists and no-results pages. */
+.empty-state {
+  padding: 2.5rem 1rem;
+  text-align: center;
+  color: var(--muted);
+  border: 2px dashed var(--field-border);
+  border-radius: var(--radius);
+}
+
+.empty-state h2 { color: var(--text); }
+
+.empty-state .btn { margin-top: 1rem; }
+
+main .demo-bar { margin-top: 1.5rem; }
+
+/* ---------- tables ---------- */
+.table-wrap { overflow-x: auto; }          /* wide tables scroll instead of breaking the layout */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+}
+
+th, td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+th { background: #ffe3cc; }                /* shaded column headers */
+
+tbody th {                                 /* row headers stay plain so only columns look shaded */
+  background: transparent;
+  font-weight: 600;
+}
+
+/* ---------- home page ---------- */
+/* Two columns that stack on small screens. */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2rem;
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+
+.hero-text { flex: 1 1 320px; }
+
+.hero-text h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); }
+
+.hero-text p { max-width: 46ch; font-size: 1.1rem; }
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.hero-photo { flex: 1 1 320px; }
+
+.hero-photo img {                          /* fixed-height crop keeps the hero balanced */
+  display: block;
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+.featured .section-title { margin-bottom: 1rem; }
+
+.featured .card-actions { margin-top: 1rem; }
+
+/* ---------- login and sign-up pages ---------- */
+.auth-card {                               /* centered, narrow card for auth forms */
+  max-width: 480px;
+  margin: 2rem auto;
+  border: 3px solid var(--primary);
+}
+
+.auth-card h1 { margin-top: 0; }
+
+.auth-card .form-actions .btn { flex: 1; }
+
+.auth-links { margin: 1.25rem 0 0; }      /* "New here? Create an account" line */
+
+/* ---------- small screens ---------- */
+@media (max-width: 600px) {
+  .hero-photo img { height: 260px; }
+  .container { padding: 1rem; }
+}
