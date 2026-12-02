@@ -5,59 +5,71 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Create a Recipe Finder account to save favorite recipes.">
   <title>Sign Up | Recipe Finder</title>
-  <link rel='stylesheet' href='css/base.css'>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
 </head>
 <body>
 
   <!-- Keyboard shortcut: the first Tab stop jumps past the header to the main content. -->
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <!-- Header: logo and the navigation for this role (guest, user or admin). -->
+  <!-- Header: logo and the shared navigation built by js/nav.js. -->
   <header class="site-header">
     <div class="container">
-      <a class="logo" href="index.html">🍲 Recipe Finder</a>
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="index.html">Home</a>
-        <a href="recipes.html">Browse Recipes</a>
-        <a href="login.html">Login</a>
-        <a href="signup.html" aria-current="page">Sign Up</a>
-      </nav>
+      <a class="logo" id="site-logo" href="index.html">🍲 Recipe Finder</a>
+      <nav class="site-nav" id="main-nav" aria-label="Main navigation"></nav>
     </div>
   </header>
 
   <main class="container" id="main">
-    <!-- Sign-up card: demo only, no account is created in Phase 1. -->
+    <div id="flash-area"></div>
+
+    <!-- Sign-up card: validates, stores the user and redirects to login. -->
     <section class="card auth-card">
       <h1>Create your account</h1>
       <p class="form-note">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
 
-      <!-- Password fields have no name so they are never sent in the page address. -->
-      <form action="login.html" method="get" aria-label="Create account">
+      <!-- HTML5 handles required, lengths, email, pattern and role options.
+           js/signup.js adds whitespace, password match and uniqueness checks. -->
+      <form id="signup-form" aria-label="Create account">
         <div class="form-group">
           <label for="username">Username <span class="req" aria-hidden="true">*</span></label>
-          <input type="text" id="username" name="username" autocomplete="username" required placeholder="Choose a username">
+          <input type="text" id="username" name="username" autocomplete="username"
+                 required minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+"
+                 title="Use 3 to 20 letters, digits or underscores (no spaces or symbols)."
+                 placeholder="Choose a username">
         </div>
 
         <div class="form-group">
           <label for="email">Email address <span class="req" aria-hidden="true">*</span></label>
-          <input type="email" id="email" name="email" autocomplete="email" required placeholder="name@example.com">
+          <input type="email" id="email" name="email" autocomplete="email"
+                 required placeholder="name@example.com">
         </div>
 
-        <!-- The browser checks the 8-character minimum; nothing is stored. -->
         <div class="form-group">
           <label for="password">Password <span class="req" aria-hidden="true">*</span></label>
-          <input type="password" id="password" autocomplete="new-password" required minlength="8" placeholder="At least 8 characters">
+          <input type="password" id="password" name="password" autocomplete="new-password"
+                 required minlength="8" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,}"
+                 title="At least 8 characters with one uppercase letter, one lowercase letter and one digit."
+                 placeholder="At least 8 characters">
         </div>
 
         <div class="form-group">
           <label for="confirm-password">Confirm password <span class="req" aria-hidden="true">*</span></label>
-          <input type="password" id="confirm-password" autocomplete="new-password" required minlength="8" placeholder="Re-enter your password">
+          <input type="password" id="confirm-password" name="confirm-password"
+                 autocomplete="new-password" required
+                 title="Re-enter the same password."
+                 placeholder="Re-enter your password">
         </div>
 
-        <!-- Role selector from the brief: tick to preview an admin account. -->
-        <div class="form-group checkbox-row">
-          <input type="checkbox" id="admin" name="admin" value="admin">
-          <label for="admin">Sign up as admin</label>
+        <!-- The chosen role is stored with the user and drives the whole site. -->
+        <div class="form-group">
+          <label for="role">Role <span class="req" aria-hidden="true">*</span></label>
+          <select id="role" name="role" required>
+            <option value="">Select a role</option>
+            <option value="user">User</option>
+            <option value="admin">Administrator</option>
+          </select>
         </div>
 
         <div class="form-actions">
@@ -65,22 +77,20 @@
         </div>
       </form>
 
-      <!-- Link to the login page. -->
       <p class="auth-links">Already have an account? <a href="login.html">Login</a></p>
     </section>
   </main>
 
-  <!-- Footer: project info and demo links for switching between role states. -->
+  <!-- Footer: project info. -->
   <footer class="site-footer">
     <div class="container"><p>&copy; 2026 Recipe Finder · IS231 Project</p></div>
-    <!-- Demo only: switch between the guest, user and admin navigation states. -->
-    <div class="demo-bar">
-      <span>Demo: view as</span>
-      <a href="index.html">Guest</a>
-      <a href="recipes.html">User</a>
-      <a href="admin-dashboard.html">Admin</a>
-    </div>
   </footer>
 
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/signup.js"></script>
 </body>
 </html>

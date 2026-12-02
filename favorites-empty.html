@@ -4,57 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="You have not saved any favorite recipes yet.">
-  <title>My Favorites | Recipe Finder</title>
+  <title>My Favorites (empty) | Recipe Finder</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/favorites.css">
+  <!-- Phase 2 renders the empty favorites state inside favorites.html. -->
+  <meta http-equiv="refresh" content="0; url=favorites.html">
 </head>
-<body>
-
-  <!-- Keyboard shortcut: the first Tab stop jumps past the header to the main content. -->
-  <a class="skip-link" href="#main">Skip to main content</a>
-
-  <!-- Header: logo and the navigation for this role (guest, user or admin). -->
-  <header class="site-header">
-    <div class="container">
-      <a class="logo" href="index.html">🍲 Recipe Finder</a>
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="index.html">Home</a>
-        <a href="recipes.html">Browse Recipes</a>
-        <a href="favorites.html" aria-current="page">My Favorites</a>
-        <a href="index.html">Logout</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container" id="main">
-    <h1>My Favorites</h1>
-
-    <!-- Empty state from the brief. -->
-    <div class="empty-state favorites-empty">
-      <h2>No favorites yet</h2>
-      <p>You have not saved any recipes. Start exploring!</p>
-      <a class="btn btn-primary" href="recipes.html">Browse Recipes</a>
-    </div>
-
-    <!-- Demo link back to the filled favorites list. -->
-    <div class="demo-bar">
-      <span>Demo state:</span>
-      <a href="favorites.html">Favorites list</a>
+<body data-target="favorites.html">
+  <main class="container">
+    <div class="empty-state">
+      <h1>No favorites yet</h1>
+      <p>This state is now part of the favorites page. Continue to
+        <a href="favorites.html">My Favorites</a>.</p>
     </div>
   </main>
-
-  <!-- Footer: project info and demo links for switching between role states. -->
-  <footer class="site-footer">
-    <div class="container"><p>Recipe Finder · IS231 Project</p></div>
-    <!-- Demo only: switch between the guest, user and admin navigation states. -->
-    <div class="demo-bar">
-      <span>Demo: view as</span>
-      <a href="index.html">Guest</a>
-      <a href="recipes.html">User</a>
-      <a href="admin-dashboard.html">Admin</a>
-    </div>
-  </footer>
-
+  <script src="js/redirect.js"></script>
 </body>
 </html>

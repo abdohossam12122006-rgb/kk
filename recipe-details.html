@@ -1,281 +1,55 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-guard="true">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="View ingredients and step-by-step instructions for Recipe Finder recipes.">
+  <meta name="description" content="View ingredients and step-by-step instructions for a recipe.">
   <title>Recipe Details | Recipe Finder</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/favorite.css">
   <link rel="stylesheet" href="css/recipe-details.css">
+  <!-- Hide the page until the user guard passes; js/details.js removes it. -->
+  <script src="js/guard.js"></script>
 </head>
 <body>
 
   <!-- Keyboard shortcut: the first Tab stop jumps past the header to the main content. -->
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <!-- Header: logo and the navigation for this role (guest, user or admin). -->
+  <!-- Header: logo and the shared navigation built by js/nav.js. -->
   <header class="site-header">
     <div class="container">
-      <a class="logo" href="index.html">🍲 Recipe Finder</a>
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="index.html">Home</a>
-        <a href="recipes.html">Browse Recipes</a>
-        <a href="favorites.html">My Favorites</a>
-        <a href="index.html">Logout</a>
-      </nav>
+      <a class="logo" id="site-logo" href="index.html">🍲 Recipe Finder</a>
+      <nav class="site-nav" id="main-nav" aria-label="Main navigation"></nav>
     </div>
   </header>
 
   <main class="container" id="main">
-    <!-- Back to the browse page. -->
+    <div id="flash-area"></div>
     <a href="recipes.html" class="back-link">← Back to recipes</a>
-    <h1>Recipe Details</h1>
-    <p class="muted">Ingredients and instructions for every recipe in the catalogue.</p>
 
-    <!-- Each recipe has an id (r-001 ... r-006) so cards and favorites can link to it directly. -->
+    <!-- js/details.js reads ?id= and renders the recipe or a not-found state. -->
+    <div id="recipe-detail"></div>
+    <p class="favorite-status" id="favorite-status" role="status" aria-live="polite"></p>
 
-    <article class="card recipe-detail" id="r-001" aria-labelledby="r-001-title">
-      <header class="recipe-header">
-        <div>
-          <span class="badge">Main Course</span>
-          <h2 id="r-001-title">Spaghetti Carbonara</h2>
-          <p class="muted">Creamy Roman pasta with crispy bacon.</p>
-        </div>
-        <div>
-          <!-- Same CSS-only favorite toggle used on the browse cards. -->
-          <input type="checkbox" id="fav-detail-1" class="fav-toggle">
-          <label for="fav-detail-1" class="btn btn-outline fav-label">
-            <span class="fav-off">♡ Add to Favorites</span>
-            <span class="fav-on">♥ In Favorites</span>
-          </label>
-        </div>
-      </header>
-
-      <section>
-        <h3>Ingredients</h3>
-        <!-- Ingredient name and quantity pairs, as required by the brief. -->
-        <ul class="ingredient-list">
-          <li><span>Spaghetti</span><span>200 g</span></li>
-          <li><span>Eggs</span><span>3 large</span></li>
-          <li><span>Bacon / Guanciale</span><span>100 g</span></li>
-          <li><span>Pecorino / Parmesan Cheese</span><span>50 g</span></li>
-          <li><span>Black Pepper</span><span>1/2 tsp</span></li>
-        </ul>
-      </section>
-
-      <section>
-        <h3>Instructions</h3>
-        <!-- Numbered steps keep the method easy to follow. -->
-        <ol class="steps-list">
-          <li>Boil the spaghetti in a large pot of salted water until al dente.</li>
-          <li>While the pasta cooks, fry the diced bacon in a skillet until crispy.</li>
-          <li>Whisk the eggs and grated cheese together in a bowl.</li>
-          <li>Drain the pasta, reserving a small cup of pasta water.</li>
-          <li>Combine pasta and bacon off the heat, then quickly stir in the egg mixture to create a creamy sauce.</li>
-        </ol>
-      </section>
-    </article>
-
-    <article class="card recipe-detail" id="r-002" aria-labelledby="r-002-title">
-      <header class="recipe-header">
-        <div>
-          <span class="badge">Appetizer</span>
-          <h2 id="r-002-title">Stuffed Mushrooms</h2>
-          <p class="muted">Baked mushroom caps filled with garlic and cream cheese.</p>
-        </div>
-        <div>
-          <input type="checkbox" id="fav-detail-2" class="fav-toggle">
-          <label for="fav-detail-2" class="btn btn-outline fav-label">
-            <span class="fav-off">♡ Add to Favorites</span>
-            <span class="fav-on">♥ In Favorites</span>
-          </label>
-        </div>
-      </header>
-
-      <section>
-        <h3>Ingredients</h3>
-        <ul class="ingredient-list">
-          <li><span>Mushrooms</span><span>12</span></li>
-          <li><span>Cream cheese</span><span>150 g</span></li>
-          <li><span>Garlic</span><span>2 cloves</span></li>
-          <li><span>Breadcrumbs</span><span>1/2 cup</span></li>
-        </ul>
-      </section>
-
-      <section>
-        <h3>Instructions</h3>
-        <ol class="steps-list">
-          <li>Preheat the oven to 190°C and clean the mushrooms.</li>
-          <li>Mix the cream cheese, garlic and breadcrumbs.</li>
-          <li>Fill the mushroom caps with the mixture.</li>
-          <li>Bake for 20 minutes until golden.</li>
-        </ol>
-      </section>
-    </article>
-
-    <article class="card recipe-detail" id="r-003" aria-labelledby="r-003-title">
-      <header class="recipe-header">
-        <div>
-          <span class="badge">Dessert</span>
-          <h2 id="r-003-title">Chocolate Brownies</h2>
-          <p class="muted">Rich, fudgy and ready in 40 minutes.</p>
-        </div>
-        <div>
-          <input type="checkbox" id="fav-detail-3" class="fav-toggle">
-          <label for="fav-detail-3" class="btn btn-outline fav-label">
-            <span class="fav-off">♡ Add to Favorites</span>
-            <span class="fav-on">♥ In Favorites</span>
-          </label>
-        </div>
-      </header>
-
-      <section>
-        <h3>Ingredients</h3>
-        <ul class="ingredient-list">
-          <li><span>Dark chocolate</span><span>200 g</span></li>
-          <li><span>Butter</span><span>150 g</span></li>
-          <li><span>Eggs</span><span>3</span></li>
-          <li><span>Sugar</span><span>200 g</span></li>
-          <li><span>Flour</span><span>100 g</span></li>
-        </ul>
-      </section>
-
-      <section>
-        <h3>Instructions</h3>
-        <ol class="steps-list">
-          <li>Preheat the oven to 180°C and line a baking tin.</li>
-          <li>Melt the chocolate and butter together.</li>
-          <li>Whisk the eggs and sugar, then fold in the chocolate and flour.</li>
-          <li>Bake for 25 minutes and cool before slicing.</li>
-        </ol>
-      </section>
-    </article>
-
-    <article class="card recipe-detail" id="r-004" aria-labelledby="r-004-title">
-      <header class="recipe-header">
-        <div>
-          <span class="badge">Main Course</span>
-          <h2 id="r-004-title">Chicken Alfredo</h2>
-          <p class="muted">Tender chicken in a parmesan cream sauce over fettuccine.</p>
-        </div>
-        <div>
-          <input type="checkbox" id="fav-detail-4" class="fav-toggle">
-          <label for="fav-detail-4" class="btn btn-outline fav-label">
-            <span class="fav-off">♡ Add to Favorites</span>
-            <span class="fav-on">♥ In Favorites</span>
-          </label>
-        </div>
-      </header>
-
-      <section>
-        <h3>Ingredients</h3>
-        <ul class="ingredient-list">
-          <li><span>Chicken breast</span><span>2</span></li>
-          <li><span>Fettuccine</span><span>250 g</span></li>
-          <li><span>Cream</span><span>200 ml</span></li>
-          <li><span>Parmesan</span><span>60 g</span></li>
-        </ul>
-      </section>
-
-      <section>
-        <h3>Instructions</h3>
-        <ol class="steps-list">
-          <li>Cook the fettuccine in salted water.</li>
-          <li>Sear the chicken until cooked through, then slice it.</li>
-          <li>Warm the cream and parmesan into a sauce.</li>
-          <li>Toss the pasta, chicken and sauce together.</li>
-        </ol>
-      </section>
-    </article>
-
-    <article class="card recipe-detail" id="r-005" aria-labelledby="r-005-title">
-      <header class="recipe-header">
-        <div>
-          <span class="badge">Appetizer</span>
-          <h2 id="r-005-title">Caprese Skewers</h2>
-          <p class="muted">Cherry tomato, mozzarella and basil on a stick.</p>
-        </div>
-        <div>
-          <input type="checkbox" id="fav-detail-5" class="fav-toggle">
-          <label for="fav-detail-5" class="btn btn-outline fav-label">
-            <span class="fav-off">♡ Add to Favorites</span>
-            <span class="fav-on">♥ In Favorites</span>
-          </label>
-        </div>
-      </header>
-
-      <section>
-        <h3>Ingredients</h3>
-        <ul class="ingredient-list">
-          <li><span>Cherry tomatoes</span><span>12</span></li>
-          <li><span>Mozzarella balls</span><span>12</span></li>
-          <li><span>Basil leaves</span><span>12</span></li>
-          <li><span>Olive oil</span><span>2 tbsp</span></li>
-        </ul>
-      </section>
-
-      <section>
-        <h3>Instructions</h3>
-        <ol class="steps-list">
-          <li>Halve the tomatoes and drain the mozzarella.</li>
-          <li>Thread tomato, mozzarella and basil onto skewers.</li>
-          <li>Drizzle with olive oil and season.</li>
-        </ol>
-      </section>
-    </article>
-
-    <article class="card recipe-detail" id="r-006" aria-labelledby="r-006-title">
-      <header class="recipe-header">
-        <div>
-          <span class="badge">Dessert</span>
-          <h2 id="r-006-title">Lemon Tart</h2>
-          <p class="muted">Buttery crust with a bright, tangy lemon filling.</p>
-        </div>
-        <div>
-          <input type="checkbox" id="fav-detail-6" class="fav-toggle">
-          <label for="fav-detail-6" class="btn btn-outline fav-label">
-            <span class="fav-off">♡ Add to Favorites</span>
-            <span class="fav-on">♥ In Favorites</span>
-          </label>
-        </div>
-      </header>
-
-      <section>
-        <h3>Ingredients</h3>
-        <ul class="ingredient-list">
-          <li><span>Pastry crust</span><span>1</span></li>
-          <li><span>Lemons</span><span>3</span></li>
-          <li><span>Butter</span><span>120 g</span></li>
-          <li><span>Sugar</span><span>150 g</span></li>
-          <li><span>Eggs</span><span>3</span></li>
-        </ul>
-      </section>
-
-      <section>
-        <h3>Instructions</h3>
-        <ol class="steps-list">
-          <li>Press the pastry into a tart tin and blind bake until golden.</li>
-          <li>Whisk the lemons, butter, sugar and eggs into a filling.</li>
-          <li>Pour the filling into the crust and bake until set.</li>
-          <li>Cool completely before serving.</li>
-        </ol>
-      </section>
-    </article>
+    <noscript>
+      <div class="empty-state">
+        <h2>JavaScript is required</h2>
+        <p>Recipe Finder uses JavaScript to load recipes from browser storage.</p>
+      </div>
+    </noscript>
   </main>
 
-  <!-- Footer: project info and demo links for switching between role states. -->
+  <!-- Footer: project info. -->
   <footer class="site-footer">
-    <div class="container"><p>Recipe Finder · IS231 Project</p></div>
-    <!-- Demo only: switch between the guest, user and admin navigation states. -->
-    <div class="demo-bar">
-      <span>Demo: view as</span>
-      <a href="index.html">Guest</a>
-      <a href="recipes.html">User</a>
-      <a href="admin-dashboard.html">Admin</a>
-    </div>
+    <div class="container"><p>&copy; 2026 Recipe Finder · IS231 Project</p></div>
   </footer>
 
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/recipes.js"></script>
+  <script src="js/details.js"></script>
 </body>
 </html>

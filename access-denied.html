@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="You do not have permission to open this page.">
+  <title>Access Denied | Recipe Finder</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+</head>
+<body>
+
+  <!-- Keyboard shortcut: the first Tab stop jumps past the header to the main content. -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Header: logo and the shared navigation built by js/nav.js. -->
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" id="site-logo" href="index.html">🍲 Recipe Finder</a>
+      <nav class="site-nav" id="main-nav" aria-label="Main navigation"></nav>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+    <!-- Shown when a logged-in role opens a page that belongs to another role. -->
+    <section class="card denied-card">
+      <h1>Access denied</h1>
+      <p class="muted">You do not have permission to open that page.</p>
+      <p>
+        <a class="btn btn-primary" id="denied-home" href="index.html">Go to my home page</a>
+        <a class="btn btn-outline" href="login.html">Log in as another user</a>
+      </p>
+    </section>
+  </main>
+
+  <!-- Footer: project info. -->
+  <footer class="site-footer">
+    <div class="container"><p>&copy; 2026 Recipe Finder · IS231 Project</p></div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/access-denied.js"></script>
+</body>
+</html>
