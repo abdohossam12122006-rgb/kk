@@ -183,3 +183,16 @@ Modern Chrome, Edge or Firefox. No network, CDN, web font, framework, library,
 backend, email or password reset. Clearing browser data removes all site data.
 Phase 1 docs are kept in docs/ as history; Phase 2 replaces the static role
 variants, CSS-only states and sample content with JavaScript and storage.
+SUBMISSION CHECKLIST
+--------------------
+1. Replace the bracketed fields on cover.html (group number, TA name, and the
+   five student names/IDs). It can be opened in a browser and printed/saved as
+   PDF if a separate cover is required.
+2. Replace _group number_, _name_ and _ID_ in README.md and README.txt.
+3. Demo path: register an admin and a user, log in, add a few recipes,
+   refresh, edit one, delete one (cancel once, then confirm), search with two
+   filters, favorite a recipe, log out and watch the navbar change, then open
+   admin-dashboard.html as a user to show access-denied.html.
+4. Zip the folder as LeaderID_1_TAName_2.zip (or .rar) and submit through the
+   team leader. The archive contains only source files, css/, js/, images/,
+   docs/, README.md, README.txt and cover.html - no tests or dependencies.

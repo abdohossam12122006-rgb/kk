@@ -540,3 +540,55 @@ dialog.modal .btn { margin-top: 1rem; margin-right: 0.5rem; }
   .ingredient-row { grid-template-columns: 1fr; }
   .ingredient-row .ingredient-remove { margin-bottom: 0.75rem; }
 }
+
+/* ---------- submission cover page ---------- */
+.cover-card {
+  max-width: 760px;
+  margin: 1rem auto;
+}
+
+.cover-card h1,
+.cover-card h2 {
+  text-align: center;
+}
+
+.cover-subtitle {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+}
+
+.cover-table {
+  width: 100%;
+  margin: 1rem 0 1.5rem;
+}
+
+.cover-table th,
+.cover-table td {
+  border: 1px solid var(--border);
+  padding: 0.65rem 0.8rem;
+}
+
+.cover-table thead th {
+  background: #ffe3cc;
+}
+
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .site-header,
+  .site-footer,
+  .skip-link,
+  .cover-card .btn {
+    display: none;
+  }
+
+  .cover-card {
+    max-width: none;
+    border: 0;
+    box-shadow: none;
+  }
+}

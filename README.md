@@ -55,6 +55,7 @@ user.
 | Page | Purpose |
 |---|---|
 | `access-denied.html` | Shown when a role opens a page it may not use |
+| `cover.html` | Printable submission cover page with bracketed fields to fill in |
 | `admin-empty.html` | Phase 1 alias; redirects to the dynamic empty admin list |
 | `favorites-empty.html` | Phase 1 alias; redirects to the dynamic empty favorites list |
 | `recipes-no-results.html` | Phase 1 alias; redirects to the dynamic no-results state |
@@ -300,3 +301,20 @@ and hashed on the server and never exposed to page scripts.
 They are kept as project history. Phase 2 supersedes the role variants,
 CSS-only states, and static sample content: all of those are now driven by
 JavaScript and storage.
+## Submission checklist
+
+Before handing the archive to the TA:
+
+1. Replace every bracketed field on `cover.html` (group number, TA name, and
+   the five student names/IDs). Open it in a browser to print/save as PDF if a
+   separate cover is requested.
+2. Replace the `_group number_`, `_name_`, and `_ID_` placeholders in
+   `README.md` and `README.txt`.
+3. Walk the live demo once: register an admin and a user, log in, add a few
+   recipes, refresh, edit one, delete one (cancel once, then confirm), search
+   with two filters, favorite a recipe, log out and watch the navbar change,
+   then open `admin-dashboard.html` as a user and show the access-denied page.
+4. Zip the project folder as `LeaderID_1_TAName_2.zip` (or `.rar`) and submit
+   it through the team leader. The archive contains only the source files,
+   `css/`, `js/`, `images/`, `docs/`, `README.md`, `README.txt`, and
+   `cover.html` — no test files or dependencies.
