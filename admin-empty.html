@@ -7,58 +7,17 @@
   <title>Manage Recipes (empty) | Recipe Finder</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/admin.css">
+  <!-- Phase 2 renders the empty catalogue state inside admin-dashboard.html. -->
+  <meta http-equiv="refresh" content="0; url=admin-dashboard.html">
 </head>
-<body>
-
-  <!-- Keyboard shortcut: the first Tab stop jumps past the header to the main content. -->
-  <a class="skip-link" href="#main">Skip to main content</a>
-
-  <!-- Header: logo and the navigation for this role (guest, user or admin). -->
-  <header class="site-header">
-    <div class="container">
-      <a class="logo" href="admin-dashboard.html">🍲 Recipe Finder</a>
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="admin-dashboard.html" aria-current="page">Manage Recipes</a>
-        <a href="recipe-form.html">Add Recipe</a>
-        <a href="index.html">Logout</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container" id="main">
-    <div class="page-head">
-      <div>
-        <h1>Manage Recipes</h1>
-        <p class="muted">Add, edit or remove recipes in the collection.</p>
-      </div>
-      <a class="btn btn-primary" href="recipe-form.html">+ Add New Recipe</a>
-    </div>
-
-    <!-- Empty state for an admin with no recipes yet. -->
+<body data-target="admin-dashboard.html">
+  <main class="container">
     <div class="empty-state">
-      <h2>No recipes yet</h2>
-      <p>Click "Add New Recipe" to create the first one.</p>
-    </div>
-
-    <!-- Demo link back to the filled admin list. -->
-    <div class="demo-bar">
-      <span>Demo state:</span>
-      <a href="admin-dashboard.html">Recipe list</a>
+      <h1>No recipes yet</h1>
+      <p>This state is now part of the recipe list. Continue to
+        <a href="admin-dashboard.html">Manage Recipes</a>.</p>
     </div>
   </main>
-
-  <!-- Footer: project info and demo links for switching between role states. -->
-  <footer class="site-footer">
-    <div class="container"><p>Recipe Finder · IS231 Project</p></div>
-    <!-- Demo only: switch between the guest, user and admin navigation states. -->
-    <div class="demo-bar">
-      <span>Demo: view as</span>
-      <a href="index.html">Guest</a>
-      <a href="recipes.html">User</a>
-      <a href="admin-dashboard.html">Admin</a>
-    </div>
-  </footer>
-
+  <script src="js/redirect.js"></script>
 </body>
 </html>

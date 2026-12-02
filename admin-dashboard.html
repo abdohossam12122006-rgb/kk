@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-guard="true">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,25 +8,24 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/admin.css">
+  <!-- Hide the page until the admin guard passes; js/admin.js removes it. -->
+  <script src="js/guard.js"></script>
 </head>
 <body>
 
   <!-- Keyboard shortcut: the first Tab stop jumps past the header to the main content. -->
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <!-- Header: logo and the navigation for this role (guest, user or admin). -->
+  <!-- Header: logo and the shared navigation built by js/nav.js. -->
   <header class="site-header">
     <div class="container">
-      <a class="logo" href="admin-dashboard.html">🍲 Recipe Finder</a>
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="admin-dashboard.html" aria-current="page">Manage Recipes</a>
-        <a href="recipe-form.html">Add Recipe</a>
-        <a href="index.html">Logout</a>
-      </nav>
+      <a class="logo" id="site-logo" href="admin-dashboard.html">🍲 Recipe Finder</a>
+      <nav class="site-nav" id="main-nav" aria-label="Main navigation"></nav>
     </div>
   </header>
 
   <main class="container" id="main">
+    <div id="flash-area"></div>
     <div class="page-head">
       <div>
         <h1>Manage Recipes</h1>
@@ -35,15 +34,9 @@
       <a class="btn btn-primary" href="recipe-form.html">+ Add New Recipe</a>
     </div>
 
-    <!-- Success message, hidden until the delete link targets #deleted. -->
-    <div id="deleted" class="alert alert-success alert-target" role="status" aria-live="polite">
-      Recipe deleted (demo).
-    </div>
-
-    <!-- Recipe list: one row per recipe with edit and delete actions. -->
-    <div class="table-wrap">
+    <!-- Recipe rows are rendered from storage by js/admin.js. -->
+    <div class="table-wrap" id="table-wrap">
       <table>
-        <!-- Visually hidden caption gives the table a name for screen readers. -->
         <caption class="visually-hidden">All recipes</caption>
         <thead>
           <tr>
@@ -54,100 +47,37 @@
             <th scope="col">Actions</th>
           </tr>
         </thead>
-        <tbody>
-          <tr>
-            <th scope="row">R-001</th>
-            <td>Spaghetti Carbonara</td>
-            <td><span class="badge">Main Course</span></td>
-            <td>5</td>
-            <!-- Edit opens the prefilled form; Delete opens the confirmation modal. -->
-            <td class="actions">
-              <a class="btn btn-outline" href="recipe-form-edit.html" aria-label="Edit Spaghetti Carbonara">Edit</a>
-              <a class="btn btn-danger" href="#delete-confirm" aria-label="Delete Spaghetti Carbonara">Delete</a>
-            </td>
-          </tr>
-          <tr>
-            <th scope="row">R-002</th>
-            <td>Stuffed Mushrooms</td>
-            <td><span class="badge">Appetizer</span></td>
-            <td>4</td>
-            <td class="actions">
-              <a class="btn btn-outline" href="recipe-form-edit.html" aria-label="Edit Stuffed Mushrooms">Edit</a>
-              <a class="btn btn-danger" href="#delete-confirm" aria-label="Delete Stuffed Mushrooms">Delete</a>
-            </td>
-          </tr>
-          <tr>
-            <th scope="row">R-003</th>
-            <td>Chocolate Brownies</td>
-            <td><span class="badge">Dessert</span></td>
-            <td>5</td>
-            <td class="actions">
-              <a class="btn btn-outline" href="recipe-form-edit.html" aria-label="Edit Chocolate Brownies">Edit</a>
-              <a class="btn btn-danger" href="#delete-confirm" aria-label="Delete Chocolate Brownies">Delete</a>
-            </td>
-          </tr>
-          <tr>
-            <th scope="row">R-004</th>
-            <td>Chicken Alfredo</td>
-            <td><span class="badge">Main Course</span></td>
-            <td>4</td>
-            <td class="actions">
-              <a class="btn btn-outline" href="recipe-form-edit.html" aria-label="Edit Chicken Alfredo">Edit</a>
-              <a class="btn btn-danger" href="#delete-confirm" aria-label="Delete Chicken Alfredo">Delete</a>
-            </td>
-          </tr>
-          <tr>
-            <th scope="row">R-005</th>
-            <td>Caprese Skewers</td>
-            <td><span class="badge">Appetizer</span></td>
-            <td>4</td>
-            <td class="actions">
-              <a class="btn btn-outline" href="recipe-form-edit.html" aria-label="Edit Caprese Skewers">Edit</a>
-              <a class="btn btn-danger" href="#delete-confirm" aria-label="Delete Caprese Skewers">Delete</a>
-            </td>
-          </tr>
-          <tr>
-            <th scope="row">R-006</th>
-            <td>Lemon Tart</td>
-            <td><span class="badge">Dessert</span></td>
-            <td>5</td>
-            <td class="actions">
-              <a class="btn btn-outline" href="recipe-form-edit.html" aria-label="Edit Lemon Tart">Edit</a>
-              <a class="btn btn-danger" href="#delete-confirm" aria-label="Delete Lemon Tart">Delete</a>
-            </td>
-          </tr>
-        </tbody>
+        <tbody id="recipe-rows"></tbody>
       </table>
     </div>
+    <div id="empty-host"></div>
 
-    <!-- Delete confirmation modal, opened by #delete-confirm (CSS :target). No real delete happens in Phase 1. -->
-    <div id="delete-confirm" class="modal" role="dialog" aria-modal="true" aria-labelledby="delete-title" aria-describedby="delete-desc">
-      <div class="modal-box">
-        <h2 id="delete-title">Delete this recipe?</h2>
-        <p id="delete-desc">This action cannot be undone.</p>
-        <a class="btn btn-outline" href="admin-dashboard.html">Cancel</a>
-        <a class="btn btn-danger" href="#deleted">Yes, delete</a>
+    <!-- Delete confirmation: names the recipe and warns about favorites cleanup. -->
+    <dialog class="modal" id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-text">
+      <h2 id="delete-title">Delete this recipe?</h2>
+      <p id="delete-text"></p>
+      <button type="button" class="btn btn-outline" id="delete-cancel">Cancel</button>
+      <button type="button" class="btn btn-danger" id="delete-confirm-button">Delete</button>
+    </dialog>
+
+    <noscript>
+      <div class="empty-state">
+        <h2>JavaScript is required</h2>
+        <p>Recipe Finder uses JavaScript to manage recipes in browser storage.</p>
       </div>
-    </div>
-
-    <!-- Demo link to the empty admin list. -->
-    <div class="demo-bar">
-      <span>Demo state:</span>
-      <a href="admin-empty.html">Empty list</a>
-    </div>
+    </noscript>
   </main>
 
-  <!-- Footer: project info and demo links for switching between role states. -->
+  <!-- Footer: project info. -->
   <footer class="site-footer">
-    <div class="container"><p>Recipe Finder · IS231 Project</p></div>
-    <!-- Demo only: switch between the guest, user and admin navigation states. -->
-    <div class="demo-bar">
-      <span>Demo: view as</span>
-      <a href="index.html">Guest</a>
-      <a href="recipes.html">User</a>
-      <a href="admin-dashboard.html">Admin</a>
-    </div>
+    <div class="container"><p>&copy; 2026 Recipe Finder · IS231 Project</p></div>
   </footer>
 
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/recipes.js"></script>
+  <script src="js/admin.js"></script>
 </body>
 </html>

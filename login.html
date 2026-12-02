@@ -13,39 +13,39 @@
   <!-- Keyboard shortcut: the first Tab stop jumps past the header to the main content. -->
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <!-- Header: logo and the navigation for this role (guest, user or admin). -->
+  <!-- Header: logo and the shared navigation built by js/nav.js. -->
   <header class="site-header">
     <div class="container">
-      <a class="logo" href="index.html">🍲 Recipe Finder</a>
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="index.html">Home</a>
-        <a href="recipes.html">Browse Recipes</a>
-        <a href="login.html" aria-current="page">Login</a>
-        <a href="signup.html">Sign Up</a>
-      </nav>
+      <a class="logo" id="site-logo" href="index.html">🍲 Recipe Finder</a>
+      <nav class="site-nav" id="main-nav" aria-label="Main navigation"></nav>
     </div>
   </header>
 
   <main class="container" id="main">
-    <!-- Login card: demo only, no real authentication happens in Phase 1. -->
+    <div id="flash-area"></div>
+
+    <!-- Login card: checks stored users, starts the session, redirects by role. -->
     <section class="card auth-card">
       <h1>Login</h1>
       <p class="form-note">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
 
-      <!-- Submitting opens the browse page, which uses the logged-in (user) navigation. -->
-      <!-- The password has no name, so it is never added to the page address. -->
-      <form action="recipes.html" method="get" aria-label="Login">
+      <p id="login-error" class="form-error" role="alert" hidden></p>
+
+      <form id="login-form" aria-label="Login">
         <div class="form-group">
           <label for="username">Username <span class="req" aria-hidden="true">*</span></label>
-          <input type="text" id="username" name="username" autocomplete="username" required placeholder="Enter your username">
+          <input type="text" id="username" name="username" autocomplete="username"
+                 required placeholder="Enter your username">
         </div>
 
         <div class="form-group">
           <label for="password">Password <span class="req" aria-hidden="true">*</span></label>
-          <input type="password" id="password" autocomplete="current-password" required placeholder="Enter your password">
+          <input type="password" id="password" name="password"
+                 autocomplete="current-password" required
+                 placeholder="Enter your password">
         </div>
 
-        <!-- Demo state only: no session is stored. -->
+        <!-- Optional bonus: a remembered login is restored in a new tab. -->
         <div class="form-group checkbox-row">
           <input type="checkbox" id="remember" name="remember">
           <label for="remember">Remember me</label>
@@ -56,22 +56,20 @@
         </div>
       </form>
 
-      <!-- Link to the sign-up page. -->
       <p class="auth-links">New here? <a href="signup.html">Create an account</a></p>
     </section>
   </main>
 
-  <!-- Footer: project info and demo links for switching between role states. -->
+  <!-- Footer: project info. -->
   <footer class="site-footer">
     <div class="container"><p>&copy; 2026 Recipe Finder · IS231 Project</p></div>
-    <!-- Demo only: switch between the guest, user and admin navigation states. -->
-    <div class="demo-bar">
-      <span>Demo: view as</span>
-      <a href="index.html">Guest</a>
-      <a href="recipes.html">User</a>
-      <a href="admin-dashboard.html">Admin</a>
-    </div>
   </footer>
 
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/login.js"></script>
 </body>
 </html>

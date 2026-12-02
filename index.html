@@ -13,29 +13,24 @@
   <!-- Keyboard shortcut: the first Tab stop jumps past the header to the main content. -->
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <!-- Header: logo and the navigation for this role (guest, user or admin). -->
+  <!-- Header: logo and the navigation built by js/nav.js from the session. -->
   <header class="site-header">
     <div class="container">
-      <a class="logo" href="index.html">🍲 Recipe Finder</a>
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="index.html" aria-current="page">Home</a>
-        <a href="recipes.html">Browse Recipes</a>
-        <a href="login.html">Login</a>
-        <a href="signup.html">Sign Up</a>
-      </nav>
+      <a class="logo" id="site-logo" href="index.html">🍲 Recipe Finder</a>
+      <nav class="site-nav" id="main-nav" aria-label="Main navigation"></nav>
     </div>
   </header>
 
   <main id="main">
-    <!-- Hero: guest landing section with the main call to action. -->
+    <!-- Hero: landing section with role-aware calls to action from js/home.js. -->
     <section class="container hero">
       <div class="hero-text">
         <h1>Your next favorite meal is just a click away.</h1>
         <p>Search recipes by name, ingredient or course, then save the ones you love.</p>
-        <!-- Two starting points: view all recipes or jump to the search form. -->
-        <div class="hero-actions">
+        <p id="home-status" class="muted" role="status" aria-live="polite"></p>
+        <div class="hero-actions" id="hero-actions">
           <a class="btn btn-primary" href="recipes.html">Browse All Recipes</a>
-          <a class="btn btn-outline" href="recipes.html#search">Search Recipes</a>
+          <a class="btn btn-outline" href="signup.html">Create an Account</a>
         </div>
       </div>
       <div class="hero-photo">
@@ -43,48 +38,23 @@
       </div>
     </section>
 
-    <!-- Featured recipes: sample cards that link to their detail sections. -->
+    <!-- Featured recipes: rendered from storage; an empty site shows its empty state. -->
     <section class="container featured" aria-labelledby="featured-title">
       <h2 id="featured-title" class="section-title">Featured recipes</h2>
-      <!-- Each card opens the matching anchor on the details page. -->
-      <div class="grid">
-
-        <article class="card">
-          <span class="badge">Main Course</span>
-          <h3>Spaghetti Carbonara</h3>
-          <p>Creamy Roman pasta with crispy bacon.</p>
-          <a class="btn btn-primary" href="recipe-details.html#r-001">View Recipe</a>
-        </article>
-
-        <article class="card">
-          <span class="badge">Appetizer</span>
-          <h3>Stuffed Mushrooms</h3>
-          <p>Baked mushroom caps filled with garlic and cream cheese.</p>
-          <a class="btn btn-primary" href="recipe-details.html#r-002">View Recipe</a>
-        </article>
-
-        <article class="card">
-          <span class="badge">Dessert</span>
-          <h3>Chocolate Brownies</h3>
-          <p>Rich, fudgy and ready in 40 minutes.</p>
-          <a class="btn btn-primary" href="recipe-details.html#r-003">View Recipe</a>
-        </article>
-
-      </div>
+      <div class="grid" id="featured-grid"></div>
     </section>
   </main>
 
-  <!-- Footer: project info and demo links for switching between role states. -->
+  <!-- Footer: project info. -->
   <footer class="site-footer">
     <div class="container"><p>&copy; 2026 Recipe Finder · IS231 Project</p></div>
-    <!-- Demo only: switch between the guest, user and admin navigation states. -->
-    <div class="demo-bar">
-      <span>Demo: view as</span>
-      <a href="index.html">Guest</a>
-      <a href="recipes.html">User</a>
-      <a href="admin-dashboard.html">Admin</a>
-    </div>
   </footer>
 
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/recipes.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>

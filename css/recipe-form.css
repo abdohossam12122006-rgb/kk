@@ -29,10 +29,11 @@ legend {
   font-weight: 700;
 }
 
-.ingredient-row {              /* two equal columns: name and quantity */
+.ingredient-row {              /* name, quantity and the remove button */
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1fr auto;
   gap: 0.75rem;
+  align-items: end;
 }
 
 summary {                      /* "+ Add more ingredients" toggle */

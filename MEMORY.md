@@ -272,3 +272,14 @@ Get-ChildItem -Filter *.html | ForEach-Object {
 16. **No JavaScript means no true validation of password confirmation.** Both password fields have `minlength="8"`, but equality is not enforced by the browser without a custom script. This is a demo limitation, not a defect in Phase 1 scope.
 17. **`css/forms.css` and `images/2.png` are intentionally deleted.** Do not restore them; auth pages must use `base.css`.
 18. **Line endings are CRLF in the working tree.** If an editor writes LF, Git may show whole-file diffs; keep the existing convention.
+
+---
+
+## Phase 2 (2026-12-02)
+
+The Phase 2 brief (`IS231_Web_Technology_2026-2027_1st_Semester_Phase_2.pdf`) turns this prototype into a working site. The Phase 2 implementation now lives on branch `arena/dbba229d-kk`:
+
+- Shared JavaScript under `js/`: `storage.js` (the only storage entry point), `auth.js` (session + SHA-256 password hashing + guards), `validation.js`, `ui.js`, `nav.js`, `guard.js`, `recipes.js`, `ingredient-rows.js`, and page scripts.
+- All 13 HTML pages are now dynamic shells. The six Phase 1 sample recipes are no longer hard-coded; a new site starts empty. The four extra Phase 1 state pages are redirect aliases to their dynamic parents.
+- `README.md` and `README.txt` document the Phase 2 storage keys, record fields, HTML5/JavaScript validation split, assumptions, and the localStorage password warning.
+- Verified with jsdom integration tests (40 behavior tests + 46 requirement checks) and `html-validate`; all pass. Tests live outside the repo in the sandbox temp area, not in the submission.

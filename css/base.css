@@ -431,3 +431,112 @@ tbody th {                                 /* row headers stay plain so only col
   .hero-photo img { height: 260px; }
   .container { padding: 1rem; }
 }
+
+/* ---------- Phase 2 additions ---------- */
+/* Respect the hidden attribute even where a component sets display. */
+[hidden] { display: none !important; }
+
+/* A guard hides protected content until auth.js allows the page. */
+.guard-pending body { visibility: hidden; }
+
+/* Logged-in username shown inside the shared navbar. */
+.nav-user {
+  color: #fff;
+  font-weight: 700;
+  padding: 8px 12px;
+  border: 1px dashed rgba(255, 255, 255, 0.65);
+  border-radius: 6px;
+}
+
+/* HTML5 validation state stays visible without re-checking rules in JavaScript. */
+.form-group input:user-invalid,
+.form-group select:user-invalid,
+.form-group textarea:user-invalid {
+  border-color: var(--danger);
+  background: #fff5f4;
+}
+
+.form-group input:user-valid,
+.form-group select:user-valid,
+.form-group textarea:user-valid {
+  border-color: var(--success);
+}
+
+/* Native <dialog> delete confirmation. */
+dialog.modal {
+  display: block;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  max-width: 440px;
+  width: calc(100% - 2rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+}
+
+dialog.modal:not([open]) { display: none; }
+dialog.modal::backdrop { background: rgba(0, 0, 0, 0.5); }
+dialog.modal .btn { margin-top: 1rem; margin-right: 0.5rem; }
+
+/* Favorite button state on cards and details. */
+.btn.is-favorite,
+.favorite-button[aria-pressed='true'] {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+  color: #fff;
+}
+
+.favorite-button { white-space: nowrap; }
+
+.favorite-status {
+  min-height: 1.5rem;
+  margin-top: 1rem;
+  color: var(--success);
+  font-weight: 600;
+}
+
+/* Ingredient rows: the remove button sits under the fields. */
+.ingredient-row .ingredient-remove {
+  margin-bottom: 1rem;
+  white-space: nowrap;
+}
+
+.ingredient-row .ingredient-remove:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Empty-state host spacing on dynamic pages. */
+#empty-host:not(:empty),
+#favorites-empty:not(:empty),
+#not-found-host:not(:empty) {
+  margin-top: 1.5rem;
+}
+
+/* The login error repeats the browser message next to the form. */
+.form-error {
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  border-radius: var(--radius);
+  background: #fdecea;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* Access-denied page card. */
+.denied-card {
+  max-width: 560px;
+  margin: 2rem auto;
+  text-align: center;
+}
+
+.denied-card .btn { margin: 0.25rem; }
+
+@media (max-width: 600px) {
+  .ingredient-row { grid-template-columns: 1fr; }
+  .ingredient-row .ingredient-remove { margin-bottom: 0.75rem; }
+}
